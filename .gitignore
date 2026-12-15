@@ -8,4 +8,5 @@ vscode/
 # data is large and regenerable from the download scripts
 /data/*
 !/data/results/
+data/results/llm_tests/
 models/*.joblib

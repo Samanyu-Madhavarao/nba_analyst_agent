@@ -22,6 +22,7 @@ load_dotenv(override=True)
 BASE_URL = os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1")
 MODEL = os.environ.get("LLM_MODEL", "qwen3:8b")
 API_KEY_ENV_VAR = "LLM_API_KEY"
+REASONING_EFFORT = os.environ.get("REASONING_EFFORT")  # None if unset
 
 TEMPERATURE = 0.1
 MAX_TOKENS = 4000
@@ -66,6 +67,7 @@ def call_llm(system: str, user: str, model: str = MODEL,
                 messages=messages,
                 temperature=temperature,
                 max_tokens=MAX_TOKENS,
+                extra_body={"reasoning_effort": REASONING_EFFORT} if REASONING_EFFORT else none
             )
             text = response.choices[0].message.content
             if not text or not text.strip():

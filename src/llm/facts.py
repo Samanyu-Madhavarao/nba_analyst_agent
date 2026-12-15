@@ -17,6 +17,10 @@ STAT_LABELS = {
 WINDOW_LABELS = {"last_10": "Last 10", "last_5": "Last 5", "last_3": "Last 3"}
 WINDOW_SIZES = {"last_10": 10, "last_5": 5, "last_3": 3}
 
+INJURY_CAVEAT = ("Injury and lineup data are not available, so player absences "
+                 "cannot be assumed to be zero.")
+INJURY_SUMMARY = "Injury and lineup data are not available."
+
 
 def fmt(value: float, decimals: int = 1) -> str:
     """Round for display. Adding 0.0 turns -0.0 into 0.0."""
@@ -30,14 +34,17 @@ def _games(n: int) -> str:
 def _pct(x: float) -> int:
     return int(round(x * 100))
 
-def early_season_warning(dq: bool):
-    if dq:
-        return "Warning: this is an early-season game, so form values rest on very few games and all conclusions are tentative."
-    else:
-        return ""
+
+def early_season_warning(early_season: bool) -> str:
+    """Fixed warning sentence, or "" when the game is not early season."""
+    if early_season:
+        return ("Warning: this is an early-season game, so form values rest on "
+                "very few games and all conclusions are tentative.")
+    return ""
+
 
 def thin_window_suffix(window: str, dq: dict, home: str, away: str) -> str:
-    """ if both teams have a full window, else a limited-data note."""
+    """"" if both teams have a full window, else a limited-data note."""
     n = WINDOW_SIZES[window]
     h = int(dq[f"home_{window}_games_available"])
     a = int(dq[f"away_{window}_games_available"])
@@ -75,6 +82,24 @@ def disagreement_facts(with_leaders: dict) -> list:
             facts.append(f"{STAT_LABELS[stat].capitalize()} leader differs by window: {parts}.")
     return facts
 
+
+def caveat_facts(dq: dict, home: str, away: str) -> list:
+    """The complete Caveats section. One limited-data sentence per thin window
+    (computed from the raw counts), then the injury sentence, always last."""
+    caveats = []
+    for window in FORM_WINDOW_KEYS:
+        n = WINDOW_SIZES[window]
+        h = int(dq[f"home_{window}_games_available"])
+        a = int(dq[f"away_{window}_games_available"])
+        if h < n or a < n:
+            caveats.append(
+                f"{WINDOW_LABELS[window]} form window is based on limited data "
+                f"({home} {_games(h)}, {away} {_games(a)})."
+            )
+    caveats.append(INJURY_CAVEAT)
+    return caveats
+
+
 def summary_facts(prediction: dict) -> list:
     """The only material the Summary may use."""
     m = prediction["market"]
@@ -87,7 +112,8 @@ def summary_facts(prediction: dict) -> list:
         market = f"{home} is the market favorite at {home_pct}% implied probability."
     else:
         market = f"{away} is the market favorite at {away_pct}% implied probability."
-    return [market, "Injury and lineup data are not available."]
+    return [market, INJURY_SUMMARY]
+
 
 def market_facts(prediction: dict) -> list:
     m = prediction["market"]
@@ -110,7 +136,7 @@ def market_facts(prediction: dict) -> list:
 
 
 def split_facts(prediction: dict) -> list:
-    """Splits only when the season is not early; otherwise a do-not-cite notice."""
+    """One fact, so it can't be half-copied. Early season: a do-not-cite notice."""
     if prediction["data_quality"]["early_season"]:
         return ["Home and road split values are not meaningful this early in the "
                 "season and must not be cited."]
@@ -118,10 +144,9 @@ def split_facts(prediction: dict) -> list:
     s = prediction["context"]["splits"]
     h, a = s["home_team_at_home"], s["away_team_on_road"]
     return [
-        f"{home} home games this season (up to last 10): "
-        f"net rating {fmt(h['net_rating'])}, win percentage {_pct(h['win_pct'])}%.",
-        f"{away} road games this season (up to last 10): "
-        f"net rating {fmt(a['net_rating'])}, win percentage {_pct(a['win_pct'])}%.",
+        f"Splits this season (up to last 10 home or road games): "
+        f"{home} at home net rating {fmt(h['net_rating'])}, win percentage {_pct(h['win_pct'])}%; "
+        f"{away} on the road net rating {fmt(a['net_rating'])}, win percentage {_pct(a['win_pct'])}%."
     ]
 
 
@@ -149,7 +174,8 @@ def schedule_facts(prediction: dict) -> list:
 
 def build_llm_view(prediction: dict) -> dict:
     """The only thing the LLM sees. Never includes the raw context block,
-    signed differences, or the splits_note."""
+    signed differences, the splits_note, or the data_quality dict.
+    Key order is reading order: required items come before optional facts."""
     with_leaders = add_leaders(prediction)  # leaders decided on raw values
     dq = prediction["data_quality"]
     home, away = prediction["home_team"], prediction["away_team"]
@@ -161,29 +187,28 @@ def build_llm_view(prediction: dict) -> dict:
         for stat in LEADER_RULES:
             form.append(form_sentence(window, stat, form_block[window][stat], home, away, suffix))
 
-    # Insertion order is the order the model reads, so build facts step by step.
-    facts = {"market": market_facts(prediction), "form": form}
-    disagreements = disagreement_facts(with_leaders)
-    if disagreements:  # omitted entirely when empty
-        facts["window disagreements"] = disagreements
-    facts["splits"] = split_facts(prediction)
-    facts["schedule"] = schedule_facts(prediction)
-
     result = {
         "game": {
             "game line": f"{home} (home) vs {away} (away), "
                          f"{prediction['game_date']}, {prediction['season']} season.",
         },
-        "facts": facts,
-        "summary facts": summary_facts(prediction),
-        "data quality": {
-            "early season": bool(dq["early_season"]),
-            "injury data": dq["injury_data"],
-        },
     }
 
     warning = early_season_warning(bool(dq["early_season"]))
-    if warning:
+    if warning:  # omitted entirely when not early season
         result["required warning"] = warning
+
+    disagreements = disagreement_facts(with_leaders)
+    if disagreements:  # omitted entirely when empty
+        result["required context"] = disagreements
+
+    result["facts"] = {
+        "market": market_facts(prediction),
+        "form": form,
+        "splits": split_facts(prediction),
+        "schedule": schedule_facts(prediction),
+    }
+    result["required caveats"] = caveat_facts(dq, home, away)
+    result["summary facts"] = summary_facts(prediction)
 
     return result

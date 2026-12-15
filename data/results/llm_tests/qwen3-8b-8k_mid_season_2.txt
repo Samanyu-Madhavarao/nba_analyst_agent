@@ -1,5 +1,5 @@
 config: {"base_url": "http://localhost:11434/v1", "model": "qwen3-8b-8k", "temperature": 0.1}
-elapsed_seconds: 16.1
+elapsed_seconds: 8.4
 
 ===== USER MESSAGE =====
 Analyze this game using only the data below.
@@ -9,6 +9,9 @@ Analyze this game using only the data below.
   "game": {
     "game line": "LAL (home) vs GSW (away), 2023-03-05, 2022-23 season."
   },
+  "required context": [
+    "Defensive rating leader differs by window: last 10 LAL, last 5 GSW, last 3 GSW."
+  ],
   "facts": {
     "market": [
       "Market implied probability (closing moneyline, bookmaker margin removed): GSW 64% (market favorite), LAL 36% (market underdog).",
@@ -28,12 +31,8 @@ Analyze this game using only the data below.
       "Last 3 defensive rating (lower is better): LAL 112.8, GSW 99.7. GSW leads by 13.2.",
       "Last 3 pace: LAL 102.5, GSW 98.8."
     ],
-    "window disagreements": [
-      "Defensive rating leader differs by window: last 10 LAL, last 5 GSW, last 3 GSW."
-    ],
     "splits": [
-      "LAL home games this season (up to last 10): net rating 0.0, win percentage 50%.",
-      "GSW road games this season (up to last 10): net rating -3.4, win percentage 30%."
+      "Splits this season (up to last 10 home or road games): LAL at home net rating 0.0, win percentage 50%; GSW on the road net rating -3.4, win percentage 30%."
     ],
     "schedule": [
       "Rest days before this game: LAL 1, GSW 1.",
@@ -42,21 +41,20 @@ Analyze this game using only the data below.
       "Games played in the last 14 days: LAL 5, GSW 6."
     ]
   },
+  "required caveats": [
+    "Injury and lineup data are not available, so player absences cannot be assumed to be zero."
+  ],
   "summary facts": [
     "GSW is the market favorite at 64% implied probability.",
     "Injury and lineup data are not available."
-  ],
-  "data quality": {
-    "early season": false,
-    "injury data": "unavailable pre-game; absence cannot be assumed to be zero"
-  }
+  ]
 }
 ```
 
 
 ===== RESPONSE =====
-Game: LAL (home) vs GSW (away), 2023-03-05, 2022-23 season.  
-Market view: Implied probability: GSW 64% (market favorite), LAL 36% (market underdog).  
-Context: Last 10 net rating: GSW leads LAL by 2.6. Last 5 defensive rating: GSW leads LAL by 8.4. LAL home games this season: net rating 0.0, win percentage 50%. GSW road games this season: net rating -3.4, win percentage 30%. Defensive rating leader differs by window: last 10 LAL, last 5 GSW, last 3 GSW.  
-Caveats: Injury and lineup data are not available. Limited data note: defensive rating leader differs by window.  
+Game: LAL (home) vs GSW (away), 2023-03-05, 2022-23 season.
+Defensive rating leader differs by window: last 10 LAL, last 5 GSW, last 3 GSW.
+Market view: Implied probability is GSW 64% (market favorite), LAL 36% (market underdog).
+Caveats: Injury and lineup data are not available, so player absences cannot be assumed to be zero.
 Summary: GSW is the market favorite at 64% implied probability. Injury and lineup data are not available.

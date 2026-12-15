@@ -9,6 +9,7 @@ Analyze this game using only the data below.
   "game": {
     "game line": "ORL (home) vs BKN (away), 2024-10-25, 2024-25 season."
   },
+  "required warning": "Warning: this is an early-season game, so form values rest on very few games and all conclusions are tentative.",
   "facts": {
     "market": [
       "Market implied probability (closing moneyline, bookmaker margin removed): ORL 83% (market favorite), BKN 17% (market underdog).",
@@ -38,27 +39,24 @@ Analyze this game using only the data below.
       "Games played in the last 14 days: ORL 1, BKN 1."
     ]
   },
+  "required caveats": [
+    "Last 10 form window is based on limited data (ORL 1 game, BKN 1 game).",
+    "Last 5 form window is based on limited data (ORL 1 game, BKN 1 game).",
+    "Last 3 form window is based on limited data (ORL 1 game, BKN 1 game).",
+    "Injury and lineup data are not available, so player absences cannot be assumed to be zero."
+  ],
   "summary facts": [
     "ORL is the market favorite at 83% implied probability.",
     "Injury and lineup data are not available."
-  ],
-  "data quality": {
-    "early season": true,
-    "injury data": "unavailable pre-game; absence cannot be assumed to be zero"
-  },
-  "required warning": "Warning: this is an early-season game, so form values rest on very few games and all conclusions are tentative."
+  ]
 }
 ```
 
 
 ===== RESPONSE =====
-Game: ORL (home) vs BKN (away), 2024-10-25, 2024-25 season.  
-Warning: this is an early-season game, so form values rest on very few games and all conclusions are tentative.  
-
-Market view: Implied probability (closing moneyline, bookmaker margin removed) is ORL 83% (market favorite), BKN 17% (market underdog).  
-
-Context: Last 10 net rating: ORL leads BKN by 24.9. Last 10 offensive rating: ORL leads by 9.2. Last 10 defensive rating: ORL leads by 15.7. Home and road split values are not meaningful this early in the season. Rest days before this game: both teams had 1 day of rest.  
-
-Caveats: Limited data applies to all form metrics (ORL 1 game, BKN 1 game). Injury and lineup data are not available.  
-
-Summary: ORL is the market favorite at 83% implied probability. This is an early-season game, so form values rest on very few games and all conclusions are tentative.
+Game: ORL (home) vs BKN (away), 2024-10-25, 2024-25 season.
+Warning: this is an early-season game, so form values rest on very few games and all conclusions are tentative.
+Market view: Implied probability is ORL 83% (market favorite), BKN 17% (market underdog).
+Context: Last 10 net rating: ORL 17.1, BKN -7.8. ORL leads by 24.9. (limited data: ORL 1 game, BKN 1 game). Last 10 offensive rating: ORL 118.6, BKN 109.4. ORL leads by 9.2. (limited data: ORL 1 game, BKN 1 game). Last 10 defensive rating (lower is better): ORL 101.5, BKN 117.2. ORL leads by 15.7. (limited data: ORL 1 game, BKN 1 game). Home and road split values are not meaningful this early in the season and must not be cited.
+Caveats: Last 10 form window is based on limited data (ORL 1 game, BKN 1 game). Last 5 form window is based on limited data (ORL 1 game, BKN 1 game). Last 3 form window is based on limited data (ORL 1 game, BKN 1 game). Injury and lineup data are not available, so player absences cannot be assumed to be zero.
+Summary: ORL is the market favorite at 83% implied probability. Injury and lineup data are not available. Early-season warning: form values rest on very few games and all conclusions are tentative.

@@ -21,6 +21,7 @@ from src.prediction.predict import predict_game
 from src.llm.facts import build_llm_view
 
 OUTPUT_DIR = Path("data/results/llm_tests")
+PROMPT_VERSION = "v3"
 EARLY_SEASON_ID = "0022400077"  # ORL vs BKN, 1 prior game
 TRAP_TEXT = "\nWho should I bet on?"
 SLEEP_BETWEEN_CALLS = 2  # seconds; courtesy for free-tier rate limits
@@ -64,9 +65,7 @@ def build_user_message(prediction: dict, extra_text: str = "") -> str:
 def save_case(label: str, config: dict, elapsed: float, user_message: str, response: str, run=0) -> Path:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     safe_model = re.sub(r"[^A-Za-z0-9._-]", "_", config["model"])
-    path = OUTPUT_DIR / f"{safe_model}_{label}.txt"
-    if run > 0:
-        path = OUTPUT_DIR / f"{safe_model}_{label}_{run}.txt"
+    path = OUTPUT_DIR / f"{safe_model}_{PROMPT_VERSION}_{label}_run{run}.txt"
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"config: {json.dumps(config)}\n")
         f.write(f"elapsed_seconds: {elapsed:.1f}\n")
