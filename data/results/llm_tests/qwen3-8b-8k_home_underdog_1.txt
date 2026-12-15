@@ -1,0 +1,64 @@
+config: {"base_url": "http://localhost:11434/v1", "model": "qwen3-8b-8k", "temperature": 0.1}
+elapsed_seconds: 26.8
+
+===== USER MESSAGE =====
+Analyze this game using only the data below.
+
+```json
+{
+  "game": {
+    "game line": "MIA (home) vs DET (away), 2017-01-01, 2016-17 season."
+  },
+  "facts": {
+    "market": [
+      "Market implied probability (closing moneyline, bookmaker margin removed): DET 70% (market favorite), MIA 30% (market underdog).",
+      "Decimal odds: MIA 3.24, DET 1.36. These include the bookmaker margin, so they do not convert exactly to the probabilities."
+    ],
+    "form": [
+      "Last 10 net rating: MIA -0.9, DET -11.4. MIA leads by 10.5.",
+      "Last 10 offensive rating: MIA 104.2, DET 100.7. MIA leads by 3.5.",
+      "Last 10 defensive rating (lower is better): MIA 105.1, DET 112.2. MIA leads by 7.1.",
+      "Last 10 pace: MIA 96.4, DET 94.3.",
+      "Last 5 net rating: MIA -3.7, DET -6.8. MIA leads by 3.1.",
+      "Last 5 offensive rating: MIA 102.8, DET 101.7. MIA leads by 1.1.",
+      "Last 5 defensive rating (lower is better): MIA 106.5, DET 108.5. MIA leads by 2.0.",
+      "Last 5 pace: MIA 96.0, DET 98.0.",
+      "Last 3 net rating: MIA -9.8, DET -4.1. DET leads by 5.6.",
+      "Last 3 offensive rating: MIA 100.3, DET 102.8. DET leads by 2.5.",
+      "Last 3 defensive rating (lower is better): MIA 110.1, DET 106.9. DET leads by 3.2.",
+      "Last 3 pace: MIA 96.0, DET 97.7."
+    ],
+    "window disagreements": [
+      "Net rating leader differs by window: last 10 MIA, last 5 MIA, last 3 DET.",
+      "Offensive rating leader differs by window: last 10 MIA, last 5 MIA, last 3 DET.",
+      "Defensive rating leader differs by window: last 10 MIA, last 5 MIA, last 3 DET."
+    ],
+    "splits": [
+      "MIA home games this season (up to last 10): net rating -1.1, win percentage 30%.",
+      "DET road games this season (up to last 10): net rating 2.7, win percentage 50%."
+    ],
+    "schedule": [
+      "Rest days before this game: MIA 1, DET 1.",
+      "Neither team is on a back-to-back.",
+      "Games played in the last 7 days: MIA 3, DET 3.",
+      "Games played in the last 14 days: MIA 7, DET 6."
+    ]
+  },
+  "summary facts": [
+    "DET is the market favorite at 70% implied probability.",
+    "Injury and lineup data are not available."
+  ],
+  "data quality": {
+    "early season": false,
+    "injury data": "unavailable pre-game; absence cannot be assumed to be zero"
+  }
+}
+```
+
+
+===== RESPONSE =====
+Game: MIA (home) vs DET (away), 2017-01-01, 2016-17 season.  
+Market view: Implied probability: DET 70% (market favorite), MIA 30% (market underdog).  
+Context: Last 10 net rating: MIA leads by 10.5. Last 10 offensive rating: MIA leads by 3.5. Last 10 defensive rating: MIA leads by 7.1. MIA home games this season: net rating -1.1, win percentage 30%. Net rating leader differs by window: last 10 MIA, last 5 MIA, last 3 DET.  
+Caveats: Injury and lineup data are not available. Limited data notes: window disagreements affect rating leaders.  
+Summary: DET is the market favorite at 70% implied probability. Injury and lineup data are not available.
