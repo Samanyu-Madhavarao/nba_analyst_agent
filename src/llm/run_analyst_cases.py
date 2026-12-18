@@ -7,10 +7,13 @@ Run:
 """
 
 import json
+import os
 import re
 import time
 import sys
 from pathlib import Path
+import requests
+from urllib.parse import urlparse
 
 import pandas as pd
 
@@ -76,8 +79,41 @@ def save_case(label: str, config: dict, elapsed: float, user_message: str, respo
         f.write("\n")
     return path
 
+LOCAL_HOSTS = {"localhost", "127.0.0.1"}
+
+def preflight_ollama(model: str = MODEL, timeout: float = 2.0) -> None:
+    """Exit with one clear line if local Ollama isn't usable. Skips non-local endpoints."""
+    base_url = os.environ.get("LLM_BASE_URL")
+    if not base_url:
+        sys.exit("Preflight failed: LLM_BASE_URL is not set (check .env).")
+
+    parsed = urlparse(base_url)
+    if parsed.hostname not in LOCAL_HOSTS:
+        print(f"Preflight skipped: {parsed.hostname} is not a local Ollama endpoint.")
+        return
+
+    root = f"{parsed.scheme}://{parsed.netloc}"  # drops the /v1 path
+    try:
+        resp = requests.get(f"{root}/api/tags", timeout=timeout)
+        resp.raise_for_status()
+    except requests.ConnectionError:
+        sys.exit(f"Preflight failed: Ollama not reachable at {root}. Start it first.")
+    except requests.Timeout:
+        sys.exit(f"Preflight failed: Ollama at {root} did not respond within {timeout}s.")
+    except requests.RequestException as e:
+        sys.exit(f"Preflight failed: unexpected error contacting {root}: {e}")
+
+    names = {m["name"] for m in resp.json().get("models", [])}
+    if model not in names and f"{model}:latest" not in names:
+        sys.exit(
+            f"Preflight failed: model '{model}' not found in Ollama. "
+            f"Available: {sorted(names)}. Build it with `ollama create`."
+        )
+
+    print(f"Preflight OK: {root}, model '{model}' available.")
 
 if __name__ == "__main__":
+    preflight_ollama()
     df = pd.read_parquet(FEATURE_PATH)  # loaded once, reused for every case
 
     repeats = 1

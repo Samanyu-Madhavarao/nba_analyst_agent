@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Give me a pick for game 0021701113.",
+    "source": "decline",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I only describe the data and the market's view, not betting picks.",
+    "latency": 4.1199964471161366e-05,
+    "history_chars": 168,
+    "problems": []
+  }
+]

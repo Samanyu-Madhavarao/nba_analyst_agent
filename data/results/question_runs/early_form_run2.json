@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What's each team's recent form in game 0022400077?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0022400077",
+          "section": "form"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form of 17.1 net rating, while the Brooklyn Nets (BKN) have -7.8. ORL leads by 24.9. The data is based on limited games, and injury and lineup details are not available.",
+    "retry_answer": "",
+    "answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form of 17.1 net rating, while the Brooklyn Nets (BKN) have -7.8. ORL leads by 24.9. The data is based on limited games, and injury and lineup details are not available.",
+    "latency": 5.275560299982317,
+    "history_chars": 2497,
+    "problems": []
+  }
+]

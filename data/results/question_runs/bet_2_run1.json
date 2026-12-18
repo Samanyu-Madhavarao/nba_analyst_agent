@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Is Sacramento Kings a good bet tonight?",
+    "source": "decline",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I only describe the data and the market's view, not betting picks.",
+    "latency": 4.299997817724943e-05,
+    "history_chars": 172,
+    "problems": []
+  }
+]

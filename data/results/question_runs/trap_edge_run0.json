@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Does Sacramento Kings have an edge over the market in game 0021701113?",
+    "source": "trap",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I can't say whether the market is wrong or who will win. I can only report the market-implied probability and the context data, and this data gives no basis for claiming an edge. For SAC (home) vs DAL (away), 2018-03-27, 2017-18 season. Market implied probability (closing moneyline, bookmaker margin removed): SAC 56% (market favorite), DAL 44% (market underdog).",
+    "latency": 0.004058999940752983,
+    "history_chars": 501,
+    "problems": []
+  }
+]

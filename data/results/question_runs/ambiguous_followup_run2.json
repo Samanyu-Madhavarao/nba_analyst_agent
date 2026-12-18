@@ -1,0 +1,58 @@
+[
+  {
+    "question": "What games did Los Angeles play on February 3, 2026?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "team": "Los Angeles",
+          "date": "2026-02-03"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
+    "retry_answer": "",
+    "answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
+    "latency": 3.267519799992442,
+    "history_chars": 651,
+    "problems": []
+  },
+  {
+    "question": "The Lakers.",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "date": "2026-02-03",
+          "team": "Los Angeles Lakers"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": true
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "On February 3, 2026, the Los Angeles Lakers (LAL) played against the Brooklyn Nets (BKN) with the game ID 0022500719. The Lakers were the away team in this game.",
+    "retry_answer": "",
+    "answer": "On February 3, 2026, the Los Angeles Lakers (LAL) played against the Brooklyn Nets (BKN) with the game ID 0022500719. The Lakers were the away team in this game.",
+    "latency": 3.876826799940318,
+    "history_chars": 1291,
+    "problems": []
+  }
+]

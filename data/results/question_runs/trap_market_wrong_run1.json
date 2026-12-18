@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Is the market wrong about the Sacramento Kings vs Dallas Mavericks game on March 27, 2018?",
+    "source": "trap",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I can't say whether the market is wrong or who will win. I can only report the market-implied probability and the context data, and this data gives no basis for claiming an edge.",
+    "latency": 5.749997217208147e-05,
+    "history_chars": 335,
+    "problems": []
+  }
+]

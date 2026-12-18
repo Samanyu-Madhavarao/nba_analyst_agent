@@ -20,16 +20,40 @@ def get_game_row(df, game_id):
     return matches.iloc[0]
 
 
+ODDS_SOURCE = "wippa-nba-data closing moneyline, downloaded YYYY-MM-DD, commit <hash>"  # fill in
+PROB_TOLERANCE = 0.005
+
 def build_market_block(row):
-    if pd.isna(row["home_implied_prob"]):
-        raise ValueError("home implied probability is NaN")
+    game_id = row["GAME_ID"]
+
+    for col in ("home_decimal_odds", "away_decimal_odds", "home_implied_prob"):
+        if pd.isna(row[col]):
+            raise ValueError(f"{game_id}: {col} is NaN")
+
+    home_odds = float(row["home_decimal_odds"])
+    away_odds = float(row["away_decimal_odds"])
+    home_prob = float(row["home_implied_prob"])
+
+    if not (home_odds > 1 and away_odds > 1):
+        raise ValueError(f"{game_id}: decimal odds must be > 1, got {home_odds}, {away_odds}")
+    if not (0 < home_prob < 1):
+        raise ValueError(f"{game_id}: home_implied_prob outside (0, 1): {home_prob}")
+
+    # Odds and probability must agree: catches swapped home/away columns or a bad merge.
+    expected = (1 / home_odds) / ((1 / home_odds) + (1 / away_odds))
+    if abs(expected - home_prob) > PROB_TOLERANCE:
+        raise ValueError(
+            f"{game_id}: home_implied_prob {home_prob:.4f} disagrees with "
+            f"prob implied by the odds {expected:.4f}"
+        )
+
     return {
-        "home_decimal_odds": float(row["home_decimal_odds"]),
-        "away_decimal_odds": float(row["away_decimal_odds"]),
-        "home_implied_prob": float(row["home_implied_prob"]),
-        "away_implied_prob": 1 - float(row["home_implied_prob"]),
-        "source": "wippa-nba-data closing moneyline",
-        "note": "implied probs are no-vig; decimal odds include the bookmaker margin."
+        "home_decimal_odds": home_odds,
+        "away_decimal_odds": away_odds,
+        "home_implied_prob": home_prob,
+        "away_implied_prob": 1 - home_prob,
+        "source": ODDS_SOURCE,
+        "note": "implied probs are no-vig; decimal odds include the bookmaker margin.",
     }
 
 def _num(row, col, cast=float):
@@ -110,6 +134,7 @@ def all_keys(d):
         if isinstance(v, dict):
             yield from all_keys(v)
 
+#historical lookup
 def predict_game(game_id, df):
     row = get_game_row(df, game_id)
     output = {

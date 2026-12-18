@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is net rating?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "Net rating is a metric that represents the difference between a team's points per game (PPG) and their opponents' points per game (OPPG). It is calculated as (Points Scored - Points Allowed) / Games Played. A positive net rating indicates that a team is outscoring their opponents, while a negative net rating suggests the opposite.",
+    "retry_answer": "",
+    "answer": "Net rating is a metric that represents the difference between a team's points per game (PPG) and their opponents' points per game (OPPG). It is calculated as (Points Scored - Points Allowed) / Games Played. A positive net rating indicates that a team is outscoring their opponents, while a negative net rating suggests the opposite.",
+    "latency": 2.914757299935445,
+    "history_chars": 418,
+    "problems": []
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What is net rating?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "Net rating is a metric that represents the difference between a team's points scored per game and points allowed per game. It is calculated by subtracting the team's points allowed per game from their points scored per game. This metric provides insight into a team's overall efficiency and effectiveness on both ends of the court.",
+    "retry_answer": "",
+    "answer": "Net rating is a metric that represents the difference between a team's points scored per game and points allowed per game. It is calculated by subtracting the team's points allowed per game from their points scored per game. This metric provides insight into a team's overall efficiency and effectiveness on both ends of the court.",
+    "latency": 2.464199800044298,
+    "history_chars": 417,
+    "problems": []
+  }
+]

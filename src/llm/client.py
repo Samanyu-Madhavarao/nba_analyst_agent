@@ -67,7 +67,7 @@ def call_llm(system: str, user: str, model: str = MODEL,
                 messages=messages,
                 temperature=temperature,
                 max_tokens=MAX_TOKENS,
-                extra_body={"reasoning_effort": REASONING_EFFORT} if REASONING_EFFORT else none
+                extra_body={"reasoning_effort": REASONING_EFFORT} if REASONING_EFFORT else None
             )
             text = response.choices[0].message.content
             if not text or not text.strip():

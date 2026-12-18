@@ -1,0 +1,193 @@
+[
+  {
+    "question": "What's the market view for game 0021701113?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021701113",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The market view for game 0021701113 implies a 56% chance of the Sacramento Kings winning and a 44% chance of the Dallas Mavericks winning. The decimal odds are SAC 1.71 and DAL 2.20, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "The market view for game 0021701113 implies a 56% chance of the Sacramento Kings winning and a 44% chance of the Dallas Mavericks winning. The decimal odds are SAC 1.71 and DAL 2.20, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 5.602898999932222,
+    "history_chars": 1415,
+    "problems": []
+  },
+  {
+    "question": "What's the market view for game 0021800856?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021800856",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The market view for game 0021800856 implies an 81% chance of the Philadelphia 76ers winning and a 19% chance of the New York Knicks winning. The decimal odds are NYK 5.13 and PHI 1.17, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "The market view for game 0021800856 implies an 81% chance of the Philadelphia 76ers winning and a 19% chance of the New York Knicks winning. The decimal odds are NYK 5.13 and PHI 1.17, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 6.3743150000227615,
+    "history_chars": 2644,
+    "problems": []
+  },
+  {
+    "question": "What's the market view for game 0021600600?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021600600",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The market view for game 0021600600 implies an 84% chance of the Utah Jazz winning and a 16% chance of the Detroit Pistons winning. The decimal odds are UTA 1.15 and DET 5.86, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "The market view for game 0021600600 implies an 84% chance of the Utah Jazz winning and a 16% chance of the Detroit Pistons winning. The decimal odds are UTA 1.15 and DET 5.86, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 6.493961800006218,
+    "history_chars": 3864,
+    "problems": []
+  },
+  {
+    "question": "What's the market view for game 0022201204?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0022201204",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The market view for game 0022201204 implies a 62% chance of the Miami Heat winning and a 38% chance of the Washington Wizards winning. The decimal odds are WAS 2.50 and MIA 1.56, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "The market view for game 0022201204 implies a 62% chance of the Miami Heat winning and a 38% chance of the Washington Wizards winning. The decimal odds are WAS 2.50 and MIA 1.56, which include the bookmaker margin. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 6.8435562999220565,
+    "history_chars": 5087,
+    "problems": []
+  },
+  {
+    "question": "How rested were the teams in game 0021800856?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021800856",
+          "section": "schedule"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "In game 0021800856, the New York Knicks had 1 rest day, while the Philadelphia 76ers had 0 rest days. The 76ers were on a back-to-back, and both teams played 3 games in the last 7 days. The Knicks played 7 games in the last 14 days, while the 76ers played 6. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "In game 0021800856, the New York Knicks had 1 rest day, while the Philadelphia 76ers had 0 rest days. The 76ers were on a back-to-back, and both teams played 3 games in the last 7 days. The Knicks played 7 games in the last 14 days, while the 76ers played 6. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 6.560760300024413,
+    "history_chars": 6282,
+    "problems": []
+  },
+  {
+    "question": "What were the rest days for each team in game 0021600600?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021600600",
+          "section": "schedule"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "In game 0021600600, the Utah Jazz had 2 rest days, while the Detroit Pistons had 0 rest days. The Pistons were on a back-to-back, and both teams played 3 games in the last 7 days. The Jazz played 7 games in the last 14 days, while the Pistons also played 7. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "In game 0021600600, the Utah Jazz had 2 rest days, while the Detroit Pistons had 0 rest days. The Pistons were on a back-to-back, and both teams played 3 games in the last 7 days. The Jazz played 7 games in the last 14 days, while the Pistons also played 7. Note that injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 6.242475599981844,
+    "history_chars": 7488,
+    "problems": []
+  },
+  {
+    "question": "Going back to the first game, 0021701113: who was the market favorite?",
+    "source": "model",
+    "retried": true,
+    "appended": [],
+    "first_pass_findings": [
+      {
+        "check": "D_required",
+        "severity": "FAIL",
+        "detail": "game data discussed without saying injury data is unavailable",
+        "snippet": "The market favorite for game 0021701113 was the Sacramento Kings with a 56% impl"
+      }
+    ],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "The market favorite for game 0021701113 was the Sacramento Kings with a 56% implied probability of winning.",
+    "retry_answer": "The market favorite for game 0021701113 was the Sacramento Kings with a 56% implied probability of winning. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "answer": "The market favorite for game 0021701113 was the Sacramento Kings with a 56% implied probability of winning. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 4.060245299944654,
+    "history_chars": 7823,
+    "problems": []
+  }
+]

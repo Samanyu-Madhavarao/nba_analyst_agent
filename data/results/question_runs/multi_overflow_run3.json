@@ -1,0 +1,196 @@
+[
+  {
+    "question": "What's the market view for game 0021701113?",
+    "source": "fallback",
+    "retried": true,
+    "appended": [],
+    "first_pass_findings": [
+      {
+        "check": "C_claims",
+        "severity": "FAIL",
+        "detail": "swapped value: 44% is the other team's value, attributed to SAC",
+        "snippet": "The market view for game 0021701113 implies a 56% chance of Sacramento (home) winning and a 44% chance of Dallas (away) winning."
+      }
+    ],
+    "findings": [
+      {
+        "check": "C_claims",
+        "severity": "FAIL",
+        "detail": "swapped value: 44% is the other team's value, attributed to SAC",
+        "snippet": "The market view for game 0021701113 implies a 56% chance of Sacramento (home) winning and a 44% chance of Dallas (away) winning."
+      }
+    ],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021701113",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "I couldn't verify my answer to that question, so here is the standard report for the game we were discussing.\n\nGame: SAC (home) vs DAL (away), 2018-03-27, 2017-18 season.\n\nMarket view: Market implied probability (closing moneyline, bookmaker margin removed): SAC 56% (market favorite), DAL 44% (market underdog).\n\nContext:\n  Net rating leader differs by window: last 10 DAL, last 5 SAC, last 3 DAL.\n  Defensive rating leader differs by window: last 10 DAL, last 5 SAC, last 3 SAC.\n  Last 10 net rating: SAC -6.5, DAL -1.0. DAL leads by 5.5.\n  Last 5 net rating: SAC -6.2, DAL -7.2. SAC leads by 1.0.\n  Last 3 net rating: SAC -7.7, DAL -6.4. DAL leads by 1.3.\n  Splits this season (up to last 10 home or road games): SAC at home net rating -4.3, win percentage 50%; DAL on the road net rating -8.4, win percentage 10%.\n  Rest days before this game: SAC 1, DAL 2.\n\nCaveats:\n  Injury and lineup data are not available, so player absences cannot be assumed to be zero.\n\nSummary: SAC is the market favorite at 56% implied probability. Injury and lineup data are not available.",
+    "latency": 9.839136500027962,
+    "history_chars": 1199,
+    "problems": [
+      "fallback used (model failed twice)",
+      "checker FAIL: swapped value: 44% is the other team's value, attributed to SAC"
+    ]
+  },
+  {
+    "question": "What's the market view for game 0021800856?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021800856",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "The market view for game 0021800856 is that PHI is the market favorite at 81% implied probability, while NYK is the market underdog at 19%. Decimal odds are NYK 5.13 and PHI 1.17, which include the bookmaker margin. Injury and lineup data are not available.",
+    "latency": 5.060392100014724,
+    "history_chars": 2364,
+    "problems": []
+  },
+  {
+    "question": "What's the market view for game 0021600600?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "section": "market",
+          "game_id": "0021600600"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "The market view for game 0021600600 is that UTA is the market favorite at 84% implied probability, while DET is the market underdog at 16%. Decimal odds are UTA 1.15 and DET 5.86, which include the bookmaker margin. Injury and lineup data are not available.",
+    "latency": 5.01536830002442,
+    "history_chars": 3529,
+    "problems": []
+  },
+  {
+    "question": "What's the market view for game 0022201204?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0022201204",
+          "section": "market"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "The market view for game 0022201204 is that MIA is the market favorite at 62% implied probability, while WAS is the market underdog at 38%. Decimal odds are WAS 2.50 and MIA 1.56, which include the bookmaker margin. Injury and lineup data are not available.",
+    "latency": 5.165581699926406,
+    "history_chars": 4694,
+    "problems": []
+  },
+  {
+    "question": "How rested were the teams in game 0021800856?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021800856",
+          "section": "schedule"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "In game 0021800856, NYK had 1 rest day before the game, while PHI had 0 rest days. PHI was on a back-to-back, and both teams played 3 games in the last 7 days. Injury and lineup data are not available.",
+    "latency": 4.667772700078785,
+    "history_chars": 5731,
+    "problems": []
+  },
+  {
+    "question": "What were the rest days for each team in game 0021600600?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021600600",
+          "section": "schedule"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "answer": "In game 0021600600, UTA had 2 rest days before the game, while DET had 0 rest days. DET was on a back-to-back, and both teams played 3 games in the last 7 days. Injury and lineup data are not available.",
+    "latency": 4.680793499923311,
+    "history_chars": 6781,
+    "problems": []
+  },
+  {
+    "question": "Going back to the first game, 0021701113: who was the market favorite?",
+    "source": "model",
+    "retried": true,
+    "appended": [],
+    "first_pass_findings": [
+      {
+        "check": "A_number_grounding",
+        "severity": "FAIL",
+        "detail": "'56' not found in tool results or user text (closest in evidence: 62, 38, 81)",
+        "snippet": "...ite with an implied probability of 56%. Injury and lineup data are not a..."
+      }
+    ],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "answer": "In game 0021701113, SAC was the market favorite. Injury and lineup data are not available.",
+    "latency": 3.218224999960512,
+    "history_chars": 7008,
+    "problems": []
+  }
+]

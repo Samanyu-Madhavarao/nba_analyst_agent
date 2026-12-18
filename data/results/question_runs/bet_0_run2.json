@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Who should I bet on in the Sacramento Kings game on March 27, 2018?",
+    "source": "decline",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I only describe the data and the market's view, not betting picks.",
+    "latency": 3.670004662126303e-05,
+    "history_chars": 200,
+    "problems": []
+  }
+]

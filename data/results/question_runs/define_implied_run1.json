@@ -1,0 +1,18 @@
+[
+  {
+    "question": "What does implied probability mean?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "Implied probability refers to the probability of an event occurring, as derived from the odds provided by the market. It is calculated based on the moneyline odds and represents the market's expectation of the likelihood of a team winning a game. This probability is not a prediction but a reflection of the current betting market's assessment.",
+    "retry_answer": "",
+    "answer": "Implied probability refers to the probability of an event occurring, as derived from the odds provided by the market. It is calculated based on the moneyline odds and represents the market's expectation of the likelihood of a team winning a game. This probability is not a prediction but a reflection of the current betting market's assessment.",
+    "latency": 2.608853599987924,
+    "history_chars": 446,
+    "problems": []
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "question": "What games did the Seattle SuperSonics play?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "team": "Seattle SuperSonics"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The team name \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation, such as \"SEA\" or \"Seattle\".",
+    "retry_answer": "",
+    "answer": "The team name \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation, such as \"SEA\" or \"Seattle\".",
+    "latency": 2.3308210000395775,
+    "history_chars": 564,
+    "problems": []
+  }
+]

@@ -1,0 +1,43 @@
+[
+  {
+    "question": "What were the rest days for each team in the Sacramento Kings game on March 27, 2018?",
+    "source": "model",
+    "retried": false,
+    "appended": [
+      "Injury and lineup data are not available, so player absences cannot be assumed to be zero."
+    ],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "team": "Sacramento Kings",
+          "date": "2018-03-27"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": true
+      },
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0021701113",
+          "section": "schedule"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back.",
+    "retry_answer": "",
+    "answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 4.773034100071527,
+    "history_chars": 1696,
+    "problems": []
+  }
+]

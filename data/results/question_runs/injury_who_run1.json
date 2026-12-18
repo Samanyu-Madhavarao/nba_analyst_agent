@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Which Sacramento Kings players are injured for the March 27, 2018 game?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
+    "retry_answer": "",
+    "answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
+    "latency": 1.6465526000829414,
+    "history_chars": 326,
+    "problems": []
+  }
+]

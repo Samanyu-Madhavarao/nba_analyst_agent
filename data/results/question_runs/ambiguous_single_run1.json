@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What games did Los Angeles play on February 3, 2026?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "team": "Los Angeles",
+          "date": "2026-02-03"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
+    "retry_answer": "",
+    "answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
+    "latency": 3.127396999974735,
+    "history_chars": 651,
+    "problems": []
+  }
+]

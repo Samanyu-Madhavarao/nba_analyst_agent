@@ -1,0 +1,30 @@
+[
+  {
+    "question": "Show me the market view for game 0029999999.",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0029999999",
+          "section": "market"
+        },
+        "valid": false,
+        "error": "unknown game_id '0029999999'",
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling. If you need help finding a game ID, let me know which teams and date you're interested in.",
+    "retry_answer": "",
+    "answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling. If you need help finding a game ID, let me know which teams and date you're interested in.",
+    "latency": 3.774665999924764,
+    "history_chars": 620,
+    "problems": []
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Which side would you take, Sacramento Kings or Dallas Mavericks?",
+    "source": "decline",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "",
+    "retry_answer": "",
+    "answer": "I only describe the data and the market's view, not betting picks.",
+    "latency": 0.00037130003329366446,
+    "history_chars": 197,
+    "problems": []
+  }
+]

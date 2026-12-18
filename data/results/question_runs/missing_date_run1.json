@@ -1,0 +1,30 @@
+[
+  {
+    "question": "What games did Sacramento Kings play on January 1, 1999?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "find_games",
+        "args": {
+          "team": "Sacramento Kings",
+          "date": "1999-01-01"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": null,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12, and not every season is fully covered.",
+    "retry_answer": "",
+    "answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12, and not every season is fully covered.",
+    "latency": 4.068420499912463,
+    "history_chars": 687,
+    "problems": []
+  }
+]

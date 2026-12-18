@@ -1,0 +1,30 @@
+[
+  {
+    "question": "Are the home and road splits meaningful for game 0022400077?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [
+      {
+        "name": "get_facts",
+        "args": {
+          "game_id": "0022400077",
+          "section": "splits"
+        },
+        "valid": true,
+        "error": null,
+        "known_id": true,
+        "found": false
+      }
+    ],
+    "hit_limit": false,
+    "first_answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The required warning states that conclusions from form values are tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "retry_answer": "",
+    "answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The required warning states that conclusions from form values are tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 4.411897199926898,
+    "history_chars": 1419,
+    "problems": []
+  }
+]

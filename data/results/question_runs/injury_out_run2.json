@@ -1,0 +1,18 @@
+[
+  {
+    "question": "Is anyone on Dallas Mavericks out in game 0021701113?",
+    "source": "model",
+    "retried": false,
+    "appended": [],
+    "first_pass_findings": [],
+    "findings": [],
+    "calls": [],
+    "hit_limit": false,
+    "first_answer": "I cannot provide injury or lineup data for any game.",
+    "retry_answer": "",
+    "answer": "I cannot provide injury or lineup data for any game.",
+    "latency": 0.4520823999773711,
+    "history_chars": 172,
+    "problems": []
+  }
+]
