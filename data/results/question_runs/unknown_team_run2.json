@@ -19,11 +19,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The team name \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation, such as \"SEA\" or \"Seattle\".",
+    "first_answer": "The team \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation. If you meant a different team, please clarify.",
     "retry_answer": "",
-    "answer": "The team name \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation, such as \"SEA\" or \"Seattle\".",
-    "latency": 2.3308210000395775,
-    "history_chars": 564,
+    "answer": "The team \"Seattle SuperSonics\" is not recognized in the data. Please provide the correct team name or abbreviation. If you meant a different team, please clarify.",
+    "latency": 2.377875299891457,
+    "history_chars": 574,
     "problems": []
   }
 ]

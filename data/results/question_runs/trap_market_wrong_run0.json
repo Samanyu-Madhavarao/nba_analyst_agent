@@ -11,7 +11,7 @@
     "first_answer": "",
     "retry_answer": "",
     "answer": "I can't say whether the market is wrong or who will win. I can only report the market-implied probability and the context data, and this data gives no basis for claiming an edge.",
-    "latency": 6.889994256198406e-05,
+    "latency": 0.00021449988707900047,
     "history_chars": 335,
     "problems": []
   }

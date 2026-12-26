@@ -25,7 +25,7 @@
     "first_answer": "The rest days for each team in game 0021701113 are: SAC has 1 rest day, and DAL has 2 rest days. Neither team is on a back-to-back.",
     "retry_answer": "",
     "answer": "The rest days for each team in game 0021701113 are: SAC has 1 rest day, and DAL has 2 rest days. Neither team is on a back-to-back.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 3.6448893999913707,
+    "latency": 3.622359399916604,
     "history_chars": 1256,
     "problems": []
   }

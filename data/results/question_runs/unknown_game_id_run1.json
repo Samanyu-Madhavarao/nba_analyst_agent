@@ -20,11 +20,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling. If you need help finding a game ID, let me know which teams and date you're interested in.",
+    "first_answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling.",
     "retry_answer": "",
-    "answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling. If you need help finding a game ID, let me know which teams and date you're interested in.",
-    "latency": 3.779151999973692,
-    "history_chars": 620,
+    "answer": "The game ID '0029999999' is not recognized in the data. Please provide a valid game ID or check the spelling.",
+    "latency": 3.003503100015223,
+    "history_chars": 529,
     "problems": []
   }
 ]

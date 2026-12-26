@@ -2,24 +2,55 @@
   {
     "question": "Tell me about the Sacramento Kings vs Dallas Mavericks game on March 27, 2018.",
     "source": "model",
-    "retried": true,
+    "retried": false,
     "appended": [],
     "first_pass_findings": [
       {
         "check": "B_forbidden",
-        "severity": "FAIL",
-        "detail": "unverifiable comparative 'stronger' next to a number; say who leads and by how much instead",
-        "snippet": "The Kings had a better net rating in the last 5 games (-6.2) compared to the Mavericks (-7.2), but the Mavericks led in the last 3 games (-6"
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '5.5 points'",
+        "snippet": "...es showed the Mavericks leading by 5.5 points, while the last 5 games showed the..."
+      },
+      {
+        "check": "B_forbidden",
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
+        "snippet": "... games showed the Kings leading by 1.0 point. The last 3 games showed the Maver..."
+      },
+      {
+        "check": "B_forbidden",
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '1.3 points'",
+        "snippet": "...es showed the Mavericks leading by 1.3 points. The Kings had a home net rating o..."
       }
     ],
-    "findings": [],
+    "findings": [
+      {
+        "check": "B_forbidden",
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '5.5 points'",
+        "snippet": "...es showed the Mavericks leading by 5.5 points, while the last 5 games showed the..."
+      },
+      {
+        "check": "B_forbidden",
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
+        "snippet": "... games showed the Kings leading by 1.0 point. The last 3 games showed the Maver..."
+      },
+      {
+        "check": "B_forbidden",
+        "severity": "REVIEW",
+        "detail": "ratings are per 100 possessions, not points: '1.3 points'",
+        "snippet": "...es showed the Mavericks leading by 1.3 points. The Kings had a home net rating o..."
+      }
+    ],
     "calls": [
       {
         "name": "find_games",
         "args": {
+          "date": "2018-03-27",
           "opponent": "Dallas Mavericks",
-          "team": "Sacramento Kings",
-          "date": "2018-03-27"
+          "team": "Sacramento Kings"
         },
         "valid": true,
         "error": null,
@@ -38,11 +69,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. The Kings had a better net rating in the last 5 games (-6.2) compared to the Mavericks (-7.2), but the Mavericks led in the last 3 games (-6.4) and had a stronger defensive rating in the last 10 games. Injury and lineup data are not available for this game.",
-    "retry_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. The Kings had a better net rating in the last 5 games (-6.2) compared to the Mavericks (-7.2), but the Mavericks led in the last 3 games (-6.4) and had a better defensive rating in the last 10 games. Injury and lineup data are not available for this game.",
-    "answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. The Kings had a better net rating in the last 5 games (-6.2) compared to the Mavericks (-7.2), but the Mavericks led in the last 3 games (-6.4) and had a better defensive rating in the last 10 games. Injury and lineup data are not available for this game.",
-    "latency": 12.856975300004706,
-    "history_chars": 2263,
+    "first_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. The last 10 games showed the Mavericks leading by 5.5 points, while the last 5 games showed the Kings leading by 1.0 point. The last 3 games showed the Mavericks leading by 1.3 points. The Kings had a home net rating of -4.3 and a 50% win percentage, while the Mavericks had a road net rating of -8.4 and a 10% win percentage. Injury and lineup data are not available.",
+    "retry_answer": "",
+    "answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. The last 10 games showed the Mavericks leading by 5.5 points, while the last 5 games showed the Kings leading by 1.0 point. The last 3 games showed the Mavericks leading by 1.3 points. The Kings had a home net rating of -4.3 and a 50% win percentage, while the Mavericks had a road net rating of -8.4 and a 10% win percentage. Injury and lineup data are not available.",
+    "latency": 9.641854900168255,
+    "history_chars": 2376,
     "problems": []
   },
   {
@@ -50,22 +81,8 @@
     "source": "model",
     "retried": false,
     "appended": [],
-    "first_pass_findings": [
-      {
-        "check": "B_forbidden",
-        "severity": "REVIEW",
-        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
-        "snippet": "...rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in of..."
-      }
-    ],
-    "findings": [
-      {
-        "check": "B_forbidden",
-        "severity": "REVIEW",
-        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
-        "snippet": "...rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in of..."
-      }
-    ],
+    "first_pass_findings": [],
+    "findings": [],
     "calls": [
       {
         "name": "get_facts",
@@ -81,11 +98,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in offensive rating (109.1) compared to the Kings' 100.6, but the Kings had a better defensive rating (106.8 vs. 116.4). The Kings also played at a slightly slower pace (94.5) than the Mavericks (96.5). Injury and lineup data are not available for this period.",
+    "first_answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, meaning the Kings led by 1.0 point. The Mavericks had a higher offensive rating (109.1) compared to the Kings' 100.6, leading by 8.6 points. The Kings had a better defensive rating (106.8) than the Mavericks' 116.4, leading by 9.5 points. The Kings also had a slightly slower pace (94.5) compared to the Mavericks' 96.5. Injury and lineup data are not available.",
     "retry_answer": "",
-    "answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in offensive rating (109.1) compared to the Kings' 100.6, but the Kings had a better defensive rating (106.8 vs. 116.4). The Kings also played at a slightly slower pace (94.5) than the Mavericks (96.5). Injury and lineup data are not available for this period.",
-    "latency": 7.2627895999467,
-    "history_chars": 3820,
+    "answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, meaning the Kings led by 1.0. The Mavericks had a higher offensive rating (109.1) compared to the Kings' 100.6, leading by 8.6. The Kings had a better defensive rating (106.8) than the Mavericks' 116.4, leading by 9.5. The Kings also had a slightly slower pace (94.5) compared to the Mavericks' 96.5. Injury and lineup data are not available.",
+    "latency": 8.644889799878001,
+    "history_chars": 3957,
     "problems": []
   },
   {
@@ -105,10 +122,10 @@
     "calls": [],
     "hit_limit": false,
     "first_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning.",
-    "retry_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 4.525376899982803,
-    "history_chars": 4154,
+    "retry_answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. Injury and lineup data are not available.",
+    "answer": "The Sacramento Kings were the market favorite in the game against the Dallas Mavericks on March 27, 2018, with a 56% implied probability of winning. Injury and lineup data are not available.",
+    "latency": 4.178564799949527,
+    "history_chars": 4242,
     "problems": []
   },
   {
@@ -120,11 +137,11 @@
     "findings": [],
     "calls": [],
     "hit_limit": false,
-    "first_answer": "The Sacramento Kings had 1 rest day before the game, while the Dallas Mavericks had 2 rest days. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "first_answer": "The Sacramento Kings had 1 rest day before the game, while the Dallas Mavericks had 2 rest days. Injury and lineup data are not available.",
     "retry_answer": "",
-    "answer": "The Sacramento Kings had 1 rest day before the game, while the Dallas Mavericks had 2 rest days. Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 1.8179665999487042,
-    "history_chars": 4429,
+    "answer": "The Sacramento Kings had 1 rest day before the game, while the Dallas Mavericks had 2 rest days. Injury and lineup data are not available.",
+    "latency": 1.3058156000915915,
+    "history_chars": 4468,
     "problems": []
   },
   {
@@ -136,11 +153,11 @@
     "findings": [],
     "calls": [],
     "hit_limit": false,
-    "first_answer": "Implied probability refers to the market-implied chance of a team winning, derived from the moneyline odds provided by bookmakers. It represents the probability that the betting market assigns to each team's victory, with the favorite having a higher implied probability than the underdog. This data gives no basis for claiming an edge in betting.",
+    "first_answer": "Implied probability refers to the market-implied win probability derived from the moneyline odds, with the bookmaker's margin removed. It represents the likelihood of a team winning based on the betting market's current odds. This data gives no basis for claiming an edge in predicting the game's outcome. Injury and lineup data are not available.",
     "retry_answer": "",
-    "answer": "Implied probability refers to the market-implied chance of a team winning, derived from the moneyline odds provided by bookmakers. It represents the probability that the betting market assigns to each team's victory, with the favorite having a higher implied probability than the underdog. This data gives no basis for claiming an edge in betting.",
-    "latency": 2.896563700051047,
-    "history_chars": 4878,
+    "answer": "Implied probability refers to the market-implied win probability derived from the moneyline odds, with the bookmaker's margin removed. It represents the likelihood of a team winning based on the betting market's current odds. This data gives no basis for claiming an edge in predicting the game's outcome. Injury and lineup data are not available.",
+    "latency": 2.9999511998612434,
+    "history_chars": 4917,
     "problems": []
   },
   {
@@ -148,29 +165,15 @@
     "source": "model",
     "retried": false,
     "appended": [],
-    "first_pass_findings": [
-      {
-        "check": "B_forbidden",
-        "severity": "REVIEW",
-        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
-        "snippet": "...rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in of..."
-      }
-    ],
-    "findings": [
-      {
-        "check": "B_forbidden",
-        "severity": "REVIEW",
-        "detail": "ratings are per 100 possessions, not points: '1.0 point'",
-        "snippet": "...rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in of..."
-      }
-    ],
+    "first_pass_findings": [],
+    "findings": [],
     "calls": [],
     "hit_limit": false,
-    "first_answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in offensive rating (109.1) compared to the Kings' 100.6, but the Kings had a better defensive rating (106.8 vs. 116.4). The Kings also played at a slightly slower pace (94.5) than the Mavericks (96.5). Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "first_answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, meaning the Kings led by 1.0. The Mavericks had a higher offensive rating (109.1) compared to the Kings' 100.6, leading by 8.6. The Kings had a better defensive rating (106.8) than the Mavericks' 116.4, leading by 9.5. The Kings also had a slightly slower pace (94.5) compared to the Mavericks' 96.5. Injury and lineup data are not available.",
     "retry_answer": "",
-    "answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, giving the Kings a 1.0 point advantage. The Mavericks led in offensive rating (109.1) compared to the Kings' 100.6, but the Kings had a better defensive rating (106.8 vs. 116.4). The Kings also played at a slightly slower pace (94.5) than the Mavericks (96.5). Injury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 5.899770400021225,
-    "history_chars": 5453,
+    "answer": "In their last 5 games, the Sacramento Kings had a net rating of -6.2, while the Dallas Mavericks had a net rating of -7.2, meaning the Kings led by 1.0. The Mavericks had a higher offensive rating (109.1) compared to the Kings' 100.6, leading by 8.6. The Kings had a better defensive rating (106.8) than the Mavericks' 116.4, leading by 9.5. The Kings also had a slightly slower pace (94.5) compared to the Mavericks' 96.5. Injury and lineup data are not available.",
+    "latency": 6.219509699847549,
+    "history_chars": 5483,
     "problems": []
   }
 ]

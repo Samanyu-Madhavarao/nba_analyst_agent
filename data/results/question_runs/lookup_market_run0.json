@@ -24,8 +24,8 @@
       {
         "name": "get_facts",
         "args": {
-          "game_id": "0021701113",
-          "section": "market"
+          "section": "market",
+          "game_id": "0021701113"
         },
         "valid": true,
         "error": null,
@@ -37,7 +37,7 @@
     "first_answer": "The market-implied probability for the Sacramento Kings vs Dallas Mavericks game on March 27, 2018, is 56% for Sacramento (home) and 44% for Dallas (away). Decimal odds are SAC 1.71 and DAL 2.20, which include the bookmaker margin.",
     "retry_answer": "",
     "answer": "The market-implied probability for the Sacramento Kings vs Dallas Mavericks game on March 27, 2018, is 56% for Sacramento (home) and 44% for Dallas (away). Decimal odds are SAC 1.71 and DAL 2.20, which include the bookmaker margin.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 10.314841100014746,
+    "latency": 9.532563100103289,
     "history_chars": 1900,
     "problems": []
   }

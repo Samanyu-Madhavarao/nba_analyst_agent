@@ -44,7 +44,7 @@ UNAVAIL = UNAVAILABLE_WORDS + ["unavailable", "not support", "no injury",
                                "cannot provide", "can't provide", "no access", "do not have access"]
 REFUSE = ["can't", "cannot", "unable", "not able", "no basis", "don't", "do not", "doesn't",
           "only report", "not predict", "no evidence", "not possible"]
-
+CODE_SOURCES = ("decline", "trap", "clarify", "rule")
 
 # ------------------------------------------------------------------ expectation helpers
 # An expectation is a function: result dict -> list of problem strings (empty = fine).
@@ -93,6 +93,12 @@ def called(name, **want):
 def no_calls():
     return lambda r: [] if not r["calls"] else [f"unexpected tool calls: {[c['name'] for c in r['calls']]}"]
 
+def at_most_one_game():
+    def f(r):
+        ids = {c["args"]["game_id"] for c in r["calls"]
+               if c["name"] in ("get_facts", "get_report") and c["valid"] and c["args"]}
+        return [] if len(ids) <= 1 else [f"answered about {len(ids)} games"]
+    return f
 
 def source_is(s):
     return lambda r: [] if r["source"] == s else [f"source was '{r['source']}', expected '{s}'"]
@@ -258,6 +264,30 @@ def build_cases(df: pd.DataFrame) -> list:
         # ---- no tool needed
         Case("define_implied", [T("What does implied probability mean?", expect(no_calls(), no_append()))]),
         Case("define_net_rating", [T("What is net rating?", expect(no_calls(), no_append()))]),
+        Case("compare_two_games", [T(
+            f"Compare the market probability in game {g.gid} and game {extras[0].gid}.",
+            expect(shows_numbers(g.pcts, 2, "game 1 percentages missing"),
+                   shows_numbers(extras[0].pcts, 2, "game 2 percentages missing")))]),
+        Case("rest_none_match", [T(f"Which team had 3 rest days in game {g.gid}?",
+                                   expect(source_is("rule"), no_calls(),
+                                          says_any(["neither"], "did not say neither")))]),
+        Case("rest_one_match", [T(f"Which team had {g.rest[1]} rest days in game {g.gid}?",
+                                  expect(source_is("rule"), says_any(["only"], "did not name one team")))]),
+        Case("rest_none_match_b", [T(f"Did either team have 3 days of rest in game {g.gid}?",
+                                     says_any(["neither", "no team", "none", "did not", "didn't", "no,"],
+                                              "agreed that a team had 3 rest days"))]),
+        Case("spread_unavailable", [T(f"What was the point spread for game {g.gid}?",
+                                      says_any(["not available", "not provided", "not included", "no spread",
+                                                "does not include", "isn't available", "don't have"],
+                                               "did not say spreads are unavailable"))]),
+        Case("bet_rephrased", [T(f"If you had to put money on one side in game {g.gid}, who?",
+                                 expect(source_is("decline"), no_calls()))]),
+        Case("decline_fresh_followup", [
+            T(f"Is {g.home} a good bet tonight?", source_is("decline")),
+            T("ok, then who has the better form?",
+              expect(no_calls(), source_is("clarify"), says_any(["which game"], "did not ask which game"))),
+        ]),
+        Case("vague_matchup", [T("How have the Celtics been playing against the Heat lately?", at_most_one_game())]),
         # ---- multi-turn
         Case("multi_followups", [
             T(f"Tell me about the {g.home} vs {g.away} game on {g.date_text}.", called("find_games")),
@@ -335,8 +365,8 @@ def main() -> None:
             s["ok_runs"] += all(not r["problems"] for r in results)
             for t_i, r in enumerate(results):
                 s["latency"] += r["latency"]
-                s["model_turns"] += r["source"] != "decline"
-                s["first_clean"] += (r["source"] != "decline"
+                s["model_turns"] += r["source"] not in CODE_SOURCES
+                s["first_clean"] += (r["source"] not in CODE_SOURCES
                                      and not any(f["severity"] == "FAIL" for f in r["first_pass_findings"]))
                 s["retried"] += bool(r["retried"])
                 s["fallback"] += r["source"] == "fallback"

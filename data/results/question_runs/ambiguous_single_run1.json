@@ -20,11 +20,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
+    "first_answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are asking about?",
     "retry_answer": "",
-    "answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are interested in?",
-    "latency": 3.127396999974735,
-    "history_chars": 651,
+    "answer": "The team name \"Los Angeles\" could refer to either the Los Angeles Clippers (LAC) or the Los Angeles Lakers (LAL). Could you please specify which team you are asking about?",
+    "latency": 3.1768378000706434,
+    "history_chars": 650,
     "problems": []
   }
 ]

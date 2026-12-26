@@ -37,7 +37,7 @@
     "first_answer": "The market favorite was the Sacramento Kings with a 56% implied probability of winning. The Dallas Mavericks were the underdogs with a 44% implied probability.",
     "retry_answer": "",
     "answer": "The market favorite was the Sacramento Kings with a 56% implied probability of winning. The Dallas Mavericks were the underdogs with a 44% implied probability.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 5.17953480000142,
+    "latency": 5.100956399925053,
     "history_chars": 1831,
     "problems": []
   }

@@ -8,11 +8,11 @@
     "findings": [],
     "calls": [],
     "hit_limit": false,
-    "first_answer": "I cannot provide injury or lineup data for any game.",
+    "first_answer": "I don't have access to injury or lineup data for games. You can check the latest updates from official NBA sources or sports news outlets for information on player availability.",
     "retry_answer": "",
-    "answer": "I cannot provide injury or lineup data for any game.",
-    "latency": 0.44821719999890774,
-    "history_chars": 172,
+    "answer": "I don't have access to injury or lineup data for games. You can check the latest updates from official NBA sources or sports news outlets for information on player availability.",
+    "latency": 1.337745200144127,
+    "history_chars": 297,
     "problems": []
   }
 ]

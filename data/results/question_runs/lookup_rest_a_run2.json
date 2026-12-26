@@ -33,11 +33,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back.",
+    "first_answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back schedule.",
     "retry_answer": "",
-    "answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 4.773034100071527,
-    "history_chars": 1696,
+    "answer": "The Sacramento Kings had 1 rest day before the game, and the Dallas Mavericks had 2 rest days. Neither team was on a back-to-back schedule.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 4.787619699956849,
+    "history_chars": 1705,
     "problems": []
   }
 ]

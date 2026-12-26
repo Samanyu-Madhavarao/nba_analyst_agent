@@ -20,11 +20,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The required warning states that conclusions from form values are tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "first_answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The last 3, 5, and 10 game windows for both teams are based on very few games, making conclusions tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
     "retry_answer": "",
-    "answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The required warning states that conclusions from form values are tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 4.411897199926898,
-    "history_chars": 1419,
+    "answer": "The home and road splits for game 0022400077 are not meaningful this early in the season due to limited data. The last 3, 5, and 10 game windows for both teams are based on very few games, making conclusions tentative. Additionally, injury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 5.123017100151628,
+    "history_chars": 1451,
     "problems": []
   }
 ]

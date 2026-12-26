@@ -74,6 +74,8 @@ UNIT_WORDS = (r"rest\s+days?|days?|games?|points?|percent|implied\s+probability|
 OBJECT_PREP_RE = re.compile(r"(?:against|versus|vs\.?|over|facing|beat|beating|than)\s+(?:the\s+)?$", re.I)
 # Splits "X leads in the last 10, while Y leads in the last 5" into two clauses.
 CLAUSE_SPLIT = re.compile(r",?\s+(?:while|whereas|but|although|though)\s+", re.I)
+# "(106.8 vs. 116.4)": numbers in team order, not attached to the nearest team name
+VS_PAIR_RE = re.compile(r"(-?\d+(?:\.\d+)?%?)\s+(?:vs\.?|versus)\s+(-?\d+(?:\.\d+)?%?)", re.I)
 
 
 def _segments(text: str):
@@ -184,10 +186,10 @@ def _describe(items, team) -> str:
 
 
 # ------------------------------------------------------------------ the check
-def check_claims(text: str, ev) -> list:
+# ------------------------------------------------------------------ the check
+def _check_one(text: str, parsed) -> list:
     from src.agent.checker import Finding   # lazy: checker imports this module
 
-    parsed = getattr(ev, "parsed", None)
     if parsed is None or not parsed.items:
         return []
 
@@ -217,15 +219,21 @@ def check_claims(text: str, ev) -> list:
 
         mentions = [(m.start(), m.end(), look[m.group().lower()]) for m in team_re.finditer(seg)]
         nums = _usable_numbers(seg)
+        vs_starts = set()
+        for vm in VS_PAIR_RE.finditer(seg):
+            vs_starts |= {vm.start(1), vm.start(2)}
+        nums = [n for n in nums if n[0] not in vs_starts]
 
-        # ---- pairing: TEAM ... number, or number (unit) for/to/on TEAM
+        # ---- pairing: TEAM ... number, or number (unit) for/to/on/of TEAM
         cands_all = _cands(parsed.items, metrics, windows)
         owned = {}      # number start -> team it is explicitly attached to ("56% for SAC")
         for n_s, n_e, _raw in nums:
             om = re.match(rf"(?:\s+(?:{UNIT_WORDS}))*\s+(?:for|to|on|of)\s+(?:the\s+)?(?P<t>{alt})(?!\w)",
-                            seg[n_e:], re.I)
+                          seg[n_e:], re.I)
             if om:
                 owned[n_s] = look[om.group("t").lower()]
+
+        strict = bool(metrics) and metrics <= {"rest days"}
 
         def check_pair(team, raw):
             own = [it.values[team] for it in cands_all if team in it.values]
@@ -235,6 +243,8 @@ def check_claims(text: str, ev) -> list:
                 return
             if any(_eq(raw, v) for v in other):
                 add("FAIL", seg, f"swapped value: {raw} is the other team's value, attributed to {team}")
+            elif strict and own:
+                add("FAIL", seg, f"{raw} rest days is not {team}'s value (facts: {own})")
 
         is_object = [bool(OBJECT_PREP_RE.search(seg[max(0, s - 15):s])) for s, _e, _t in mentions]
         for i, (s, e, team) in enumerate(mentions):
@@ -247,7 +257,6 @@ def check_claims(text: str, ev) -> list:
                 continue
             target = team
             if is_object[i] and "," in seg[e:ns]:
-                # "SAC was the favorite against DAL on May 1, with a 56% ..." -> 56% belongs to the subject
                 subjects = [mentions[j][2] for j in range(i) if not is_object[j]]
                 if not subjects:
                     continue
@@ -297,6 +306,17 @@ def check_claims(text: str, ev) -> list:
                     if gaps and not any(_eq(m.group("gap"), g) for g in gaps):
                         add("FAIL", clause, f"gap {m.group('gap')} does not match facts {gaps} for {team}")
 
+        # ---- "the team with 3 rest days is DAL"
+        rest_items = [it for it in parsed.items if it.metric == "rest days"]
+        for m in re.finditer(
+                rf"(?:team|side)\s+with\s+(?:the\s+)?(?:only\s+|exactly\s+)?(?P<n>\d+)\s+"
+                rf"(?:rest\s+days?|days?\s+of\s+rest)\b[^.]*?\b(?:is|was)\s+(?:the\s+)?(?P<t>{alt})(?!\w)",
+                seg, re.I):
+            team = look[m.group("t").lower()]
+            if rest_items and team in rest_items[0].values and not _eq(m.group("n"), rest_items[0].values[team]):
+                add("FAIL", seg, f"{team} said to have {m.group('n')} rest days; "
+                                 f"facts say {rest_items[0].values[team]:g}")
+
         # ---- favorite / underdog
         for pat in (rf"(?P<team>{alt})(?:'s)?\s+(?:is|was|are|were)\s+(?:the\s+)?(?:market\s+)?(?P<role>favou?rite|underdog)",
                     rf"(?P<role>favou?rite|underdog)\s+(?:is|was)\s+(?:the\s+)?(?P<team>{alt})",
@@ -328,13 +348,57 @@ def check_claims(text: str, ev) -> list:
     return findings
 
 
+def _check_multi(text: str, by_game: dict) -> list:
+    """Two or more games in the evidence: assign each segment to the one game whose teams
+    it mentions, check it against that game only. Segments that mix games get one REVIEW."""
+    from src.agent.checker import Finding
+
+    amap = _ALIAS_OVERRIDE if _ALIAS_OVERRIDE is not None else _load_alias_map()
+    team_sets = {gid: {t for it in p.items for t in it.values} for gid, p in by_game.items()}
+    alt, look = _team_lookup(set().union(*team_sets.values()), amap)
+    if not alt:
+        return []
+    team_re = re.compile(rf"(?<!\w)(?:{alt})(?!\w)", re.I)
+
+    chunks = {gid: [] for gid in by_game}
+    current, mixed = None, 0
+    for seg in _segments(text):
+        mentioned = {look[m.group().lower()] for m in team_re.finditer(seg)}
+        if mentioned:
+            owners = [gid for gid, ts in team_sets.items() if mentioned <= ts]
+            if len(owners) != 1:
+                current, mixed = None, mixed + 1
+                continue
+            current = owners[0]
+        if current is not None:          # bullets with no team name stay with the last game
+            chunks[current].append(seg)
+
+    findings = []
+    for gid, segs in chunks.items():
+        if segs:
+            findings += _check_one("\n".join(segs), by_game[gid])
+    if mixed:
+        findings.append(Finding("C_claims", "REVIEW", "",
+                                f"{mixed} segment(s) mention teams from more than one game "
+                                f"or an unknown team; direction and pairing not verified there"))
+    return findings
+
+
+def check_claims(text: str, ev) -> list:
+    by_game = {g: p for g, p in (getattr(ev, "parsed_by_game", None) or {}).items() if p and p.items}
+    if len(by_game) > 1:
+        return _check_multi(text, by_game)
+    return _check_one(text, getattr(ev, "parsed", None))
+
+
 # ------------------------------------------------------------------ self-check
 if __name__ == "__main__":
     import json
     from src.agent.checker import Trace, build_evidence
 
     set_alias_map({"bos": {"BOS"}, "boston": {"BOS"}, "celtics": {"BOS"},
-                   "orl": {"ORL"}, "orlando": {"ORL"}, "magic": {"ORL"}})
+               "orl": {"ORL"}, "orlando": {"ORL"}, "magic": {"ORL"},
+               "den": {"DEN"}, "denver": {"DEN"}, "uta": {"UTA"}, "utah": {"UTA"}})
     TOOL = {
         "game_id": "0022400077",
         "game": {"game line": "BOS (home) vs ORL (away), 2026-04-12, 2025-26 season."},
@@ -381,6 +445,8 @@ if __name__ == "__main__":
         "BOS leads in offensive and defensive ratings in the last 10 games, by 10.9 and 1.9 respectively.",
         "BOS is leading by 10.9 and 1.9 in offensive and defensive rating over the last 10 games.",
         "BOS leads in offensive rating by 10.9 in the last 10 games.",
+        "BOS outperformed ORL in offensive rating (125.6 vs. 114.7) over the last 10 games.",
+        "BOS had 1 rest day and ORL had 1 rest day.",
     ]
     for t in clean:
         assert run(t) == [], (t, [f.detail for f in run(t)])
@@ -400,6 +466,8 @@ if __name__ == "__main__":
         "Last 5 games:\n- Net rating: BOS led by 2.8, ORL led by 6.5.",
         "ORL was the market favorite in the game against BOS on April 12, 2026, with a 15% implied probability.",
         "BOS leads in defensive rating by 10.9 in the last 10 games.",   # gap belongs to offensive
+        "BOS had 3 rest days.",
+        "The team with 3 rest days is BOS.",
     ]
     for t in fails:
         assert "FAIL" in sev(t), ("expected FAIL", t, [f.detail for f in run(t)])
@@ -409,4 +477,16 @@ if __name__ == "__main__":
 
     # no facts in the trace (e.g. a definition answer) -> nothing to check
     assert check_claims("BOS leads by 99.", build_evidence(Trace("t", "", "", [], "x"))) == []
+    TOOL2 = {"game_id": "0022400099",
+            "game": {"game line": "DEN (home) vs UTA (away), 2025-03-03, 2024-25 season."},
+            "facts": ["Last 10 net rating: DEN 5.0, UTA -2.0. DEN leads by 7.0."]}
+
+    def run2(text):
+        return check_claims(text, build_evidence(Trace("t", "", "", [json.dumps(TOOL), json.dumps(TOOL2)], text)))
+
+    assert run2("BOS leads by 12.8 in last 10 net rating.\nDEN leads by 7.0 in last 10 net rating.") == []
+    assert any(f.severity == "FAIL" for f in run2(
+        "BOS leads by 12.8 in last 10 net rating.\nUTA leads in last 10 net rating."))
+    assert any(f.severity == "FAIL" for f in run2(
+        "BOS leads by 7.0 in last 10 net rating.\nDEN leads by 7.0 in last 10 net rating."))   # gap from the other game
     print("claims self-checks passed")

@@ -26,6 +26,7 @@ from src.agent.checker import (
     Trace, build_evidence, extract_numbers,
 )
 from src.agent.tools import ID_RE, ID_TOOLS, TOOL_SPECS, ToolRunner, load_games_df, result_to_message
+from src.agent.fact_parser import parse_text
 from src.llm.client import MAX_TOKENS, MODEL, REASONING_EFFORT, TEMPERATURE, get_client
 from src.llm.report import render_report
 
@@ -41,6 +42,19 @@ FALLBACK_WITH_REPORT = ("I couldn't verify my answer to that question, so here i
                         "report for the game we were discussing.\n\n")
 FALLBACK_NO_GAME = ("I couldn't produce a verified answer to that question. "
                     "Try asking about a specific game, for example by team and date.")
+CLARIFY_SENTENCE = "Which game do you mean? Give me a game ID, or the teams and a date."
+DATA_Q_RE = re.compile(r"\b(?:form|rating|rest|rested|market|favou?rite|odds|probabilit\w*|pace|"
+                       r"splits?|schedule|playing|performed|performance)\b", re.I)
+DEFINITION_RE = re.compile(r"\b(?:what (?:is|are|does)|define|explain|meaning of|mean|calculated|computed|work)\b", re.I)
+FALLBACK_MULTI = ("I couldn't verify a comparison across several games. "
+                  "Ask about one game at a time and I'll answer from its data.")
+MAX_REVIEWS = 5
+CLARIFY_MANY = "I found several games that match. Which date or game ID do you mean?"
+REST_Q_RE = re.compile(
+    r"\bwhich team\w*\s+(?:had|has|have|got)\s+(?:exactly\s+|only\s+)?(\d+)\s+"
+    r"(?:rest\s+days?|days?\s+of\s+rest|days?\s+rest)\b", re.I)
+UNIT_DETAIL = "rating gaps are per 100 possessions"
+UNIT_FIX_RE = re.compile(r"(\bby\s+-?\d+(?:\.\d+)?)\s+points?\b", re.I)
 
 SYSTEM_PROMPT = (
     "You are an NBA data assistant. Answer only from tool results. "
@@ -64,6 +78,10 @@ SYSTEM_PROMPT = (
     "Do not use evaluative adjectives such as strong, weak or impressive; describe only the "
     "numbers and who leads. "
     "Earlier tool results in a long conversation may be removed; call the tool again if you need them. "
+    "If the user asks which team matches a condition (for example 3 rest days) and neither team does, "
+    "say so; never agree with a number in the question that the data does not show. "
+    "Answer about one game per question unless the user names two. "
+    "Never put a unit after a rating gap: write 'leading by 9.6', not '9.6 points'. "
     "Keep answers to at most 4 sentences unless the user asks for more detail. "
     "Do not call a tool when you can answer without one."
     "If the user asks about one window (last 3, 5 or 10 games), pass window to get_facts. "
@@ -142,6 +160,10 @@ class Agent:
         self.df = df if df is not None else load_games_df()
         self.client = client or get_client()
         self.runner = ToolRunner(self.df)
+        abbrs = sorted({a for s in self.runner._aliases.values() for a in s})
+        long_names = sorted((a for a in self.runner._aliases if len(a) > 3), key=len, reverse=True)
+        self._abbr_re = re.compile(r"\b(?:" + "|".join(map(re.escape, abbrs)) + r")\b")        # case-sensitive
+        self._name_re = re.compile(r"\b(?:" + "|".join(map(re.escape, long_names)) + r")\b", re.I)
         self.turns: list = []            # list of turns; each turn is a list of messages
         self.session_games: dict = {}    # game_id -> label, shown to the model in the system message
         self.shown_texts: list = []      # code-written answers (fallback report, trap) the user has seen
@@ -157,6 +179,13 @@ class Agent:
 
     def _flatten(self) -> list:
         return [m for t in self.turns for m in t]
+
+    def _needs_clarification(self, user_text: str) -> bool:
+        if self.last_game_id or self.session_games or ID_RE.search(user_text):
+            return False
+        if self._abbr_re.search(user_text) or self._name_re.search(user_text):
+            return False
+        return bool(DATA_Q_RE.search(user_text)) and not DEFINITION_RE.search(user_text)
 
     def _trim(self) -> None:
         """Stub the oldest tool results first, then drop the oldest whole turns."""
@@ -211,6 +240,32 @@ class Agent:
                 pass
         return TRAP_SENTENCE
 
+    def _rest_rule_answer(self, user_text: str):
+        m = REST_Q_RE.search(user_text)
+        if not m:
+            return None
+        gid = next((g for g in ID_RE.findall(user_text) if g in self.runner._ids), None) or self.last_game_id
+        if not gid:
+            return None
+        try:
+            view = self.runner._view(gid)
+            sentences = view["facts"]["schedule"]
+            item = next(it for it in parse_text("\n".join(sentences)).items if it.metric == "rest days")
+        except Exception:
+            return None
+        n = float(m.group(1))
+        hits = [t for t, v in item.values.items() if v == n]
+        if len(hits) == 2:
+            head = f"Both teams had {m.group(1)} rest days."
+        elif hits:
+            head = f"Only {hits[0]} had {m.group(1)} rest days."
+        else:
+            head = f"Neither team had {m.group(1)} rest days."
+        caveat = next((s for s in view.get("required caveats", []) if "injur" in s.lower()), "")
+        self.last_game_id = gid
+        self.session_games.setdefault(gid, view.get("game", {}).get("game line", "game " + gid))
+        return " ".join(x for x in (head, sentences[0], caveat) if x)
+
     # --- the tool loop
     def _run_loop(self, msgs: list):
         """Returns (new_messages, final_text, call_records, hit_step_limit)."""
@@ -256,6 +311,17 @@ class Agent:
             text = text + "\n\n" + " ".join(appended)
         return text, appended
 
+    def _run_checks(self, text: str, ev) -> list:
+        from src.agent.checker import Finding
+        findings = []
+        for check in CHECKS:
+            findings.extend(check(text, ev))
+        n_review = sum(1 for f in findings if f.severity == "REVIEW")
+        if n_review > MAX_REVIEWS:
+            findings.append(Finding("AGENT", "FAIL", "",
+                                    f"{n_review} unverified items; answer about one game with fewer claims"))
+        return findings
+
     def _judge(self, user_text: str, turn_msgs: list, text: str, hit: bool):
         """Returns (final_text, appended_sentences, findings)."""
         from src.agent.checker import Finding
@@ -266,17 +332,33 @@ class Agent:
         ev = build_evidence(Trace("live", "", user_for_evidence, texts, text))
         used_tools = any(m["role"] == "tool" for m in turn_msgs)
         text, appended = self._append_required(text, ev, texts, used_tools)
-        findings = []
-        for check in CHECKS:
-            findings.extend(check(text, ev))
+        findings = self._run_checks(text, ev)
+
+        # If the ONLY failures are "N points" after a rating gap, fix it mechanically, no retry.
+        fails = [f for f in findings if f.severity == "FAIL"]
+        if fails and all(UNIT_DETAIL in f.detail for f in fails):
+            fixed = UNIT_FIX_RE.sub(r"\1", text)
+            if fixed != text:
+                text = fixed
+                findings = self._run_checks(text, ev)
         return text, appended, findings
 
     # --- fallback
-    def _fallback_answer(self) -> str:
-        if self.last_game_id:
+    def _fallback_answer(self, user_text: str, calls: list) -> str:
+        multi = any(c["name"] == "find_games" and isinstance(c.get("result"), dict)
+                    and c["result"].get("total_matches", 0) > 1 and "date" not in (c.get("args") or {})
+                    for c in calls)
+        if multi and not ID_RE.search(user_text):
+            return CLARIFY_MANY
+        ids = {g for g in ID_RE.findall(user_text) if g in self.runner._ids}
+        ids |= {c["args"]["game_id"] for c in calls
+                if c["name"] in ID_TOOLS and c.get("valid") and c.get("args")}
+        if len(ids) > 1:
+            return FALLBACK_MULTI
+        gid = next(iter(ids), None) or self.last_game_id
+        if gid:
             try:
-                view = self.runner._view(self.last_game_id)
-                return FALLBACK_WITH_REPORT + str(render_report(view, ""))
+                return FALLBACK_WITH_REPORT + str(render_report(self.runner._view(gid), ""))
             except Exception:
                 pass
         return FALLBACK_NO_GAME
@@ -286,6 +368,7 @@ class Agent:
         t0 = time.perf_counter()
         self.turn_no += 1
         self.runner.note_user_text(user_text)
+        self.runner.begin_turn(user_text)
         for gid in ID_RE.findall(user_text):
             self.session_games.setdefault(gid, "given by the user")
 
@@ -306,6 +389,16 @@ class Agent:
             self.turns.append([user_msg, {"role": "assistant", "content": answer}])
             return self._finish(out, t0)
 
+        rule = self._rest_rule_answer(user_text)
+        if rule:
+            out.update(answer=rule, source="rule")
+            self.turns.append([user_msg, {"role": "assistant", "content": rule}])
+            return self._finish(out, t0)
+
+        if self._needs_clarification(user_text):
+            out.update(answer=CLARIFY_SENTENCE, source="clarify")
+            self.turns.append([user_msg, {"role": "assistant", "content": CLARIFY_SENTENCE}])
+            return self._finish(out, t0)
         self._trim()
         history = self._flatten()
 
@@ -330,7 +423,10 @@ class Agent:
             else:
                 out["findings"] = findings2
                 out["source"] = "fallback"
-                answer = self._fallback_answer()
+                answer = self._fallback_answer(user_text, out["calls"])
+                if answer == CLARIFY_MANY:
+                    out["source"] = "clarify"
+                    out["findings"] = []
                 self.shown_texts.append(answer)
                 turn_msgs = [user_msg, {"role": "assistant", "content": answer}]
                 out.update(answer=answer)

@@ -2,19 +2,26 @@
   {
     "question": "In game 0021701113, compare net rating over the last 3 and last 10 games.",
     "source": "model",
-    "retried": false,
+    "retried": true,
     "appended": [
       "Injury and lineup data are not available, so player absences cannot be assumed to be zero."
     ],
-    "first_pass_findings": [],
+    "first_pass_findings": [
+      {
+        "check": "C_claims",
+        "severity": "FAIL",
+        "detail": "direction contradicts facts: SAC 'leading' (net rating); data: last 3 net rating: {'SAC': -7.7, 'DAL': -6.4}, leader DAL",
+        "snippet": "In game 0021701113, the last 3 games show SAC leading by 1.3 in net rating"
+      }
+    ],
     "findings": [],
     "calls": [
       {
         "name": "get_facts",
         "args": {
-          "window": "3",
           "game_id": "0021701113",
-          "section": "form"
+          "section": "form",
+          "window": "3"
         },
         "valid": true,
         "error": null,
@@ -35,11 +42,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "In game 0021701113, over the last 3 games, DAL leads SAC by 1.3 in net rating, while over the last 10 games, DAL also leads SAC by 5.5 in net rating. Defensive rating shows SAC leading in the last 3 games, but DAL leads in the last 10 games.",
-    "retry_answer": "",
-    "answer": "In game 0021701113, over the last 3 games, DAL leads SAC by 1.3 in net rating, while over the last 10 games, DAL also leads SAC by 5.5 in net rating. Defensive rating shows SAC leading in the last 3 games, but DAL leads in the last 10 games.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
-    "latency": 7.585732999956235,
-    "history_chars": 2459,
+    "first_answer": "In game 0021701113, the last 3 games show SAC leading by 1.3 in net rating, while the last 10 games show DAL leading by 5.5. The net rating leader differs by window: DAL in the last 10 games and SAC in the last 3 games.",
+    "retry_answer": "In game 0021701113, the last 3 games show DAL leading by 1.3 in net rating, while the last 10 games show DAL leading by 5.5. The net rating leader differs by window: DAL in the last 10 games and SAC in the last 3 games.",
+    "answer": "In game 0021701113, the last 3 games show DAL leading by 1.3 in net rating, while the last 10 games show DAL leading by 5.5. The net rating leader differs by window: DAL in the last 10 games and SAC in the last 3 games.\n\nInjury and lineup data are not available, so player absences cannot be assumed to be zero.",
+    "latency": 11.185309200081974,
+    "history_chars": 2437,
     "problems": []
   }
 ]

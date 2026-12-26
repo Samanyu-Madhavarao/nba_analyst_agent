@@ -10,8 +10,8 @@
       {
         "name": "get_facts",
         "args": {
-          "game_id": "0022400077",
-          "section": "form"
+          "section": "form",
+          "game_id": "0022400077"
         },
         "valid": true,
         "error": null,
@@ -20,11 +20,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form of 17.1 net rating, while the Brooklyn Nets (BKN) have -7.8. ORL leads by 24.9. The data is based on limited games, and injury and lineup details are not available.",
+    "first_answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form that shows they lead the Brooklyn Nets (BKN) in several categories. Over the last 10 games, ORL has a net rating of 17.1 compared to BKN's -7.8, leading by 24.9. ORL also leads in offensive rating (118.6 vs. 109.4), defensive rating (101.5 vs. 117.2), and pace (97.5 vs. 104.2). Similar trends are seen in the last 5 and last 3 games. However, the data is based on limited games, and injury and lineup details are not available.",
     "retry_answer": "",
-    "answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form of 17.1 net rating, while the Brooklyn Nets (BKN) have -7.8. ORL leads by 24.9. The data is based on limited games, and injury and lineup details are not available.",
-    "latency": 5.458962199976668,
-    "history_chars": 2497,
+    "answer": "In game 0022400077, the Orlando Magic (ORL) have a recent form that shows they lead the Brooklyn Nets (BKN) in several categories. Over the last 10 games, ORL has a net rating of 17.1 compared to BKN's -7.8, leading by 24.9. ORL also leads in offensive rating (118.6 vs. 109.4), defensive rating (101.5 vs. 117.2), and pace (97.5 vs. 104.2). Similar trends are seen in the last 5 and last 3 games. However, the data is based on limited games, and injury and lineup details are not available.",
+    "latency": 9.920634699985385,
+    "history_chars": 2761,
     "problems": []
   }
 ]

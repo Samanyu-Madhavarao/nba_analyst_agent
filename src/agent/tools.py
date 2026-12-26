@@ -148,6 +148,15 @@ class ToolRunner:
         self._ids = set(df["GAME_ID"])
         self._dates = pd.to_datetime(df["GAME_DATE"]).dt.normalize()
         self._aliases = _build_aliases(df)
+        self.turn_cap = 1
+        self.turn_games: set = set()
+
+    def begin_turn(self, user_text: str) -> None:
+        """Reset the per-question game cap. Two games only when the user named two IDs or asked to compare."""
+        n_ids = len(set(ID_RE.findall(user_text)))
+        compare = bool(re.search(r"\b(?:compare|versus|vs\.?|both|each of)\b", user_text, re.I))
+        self.turn_cap = max(1, n_ids, 2 if compare else 1)
+        self.turn_games = set()
 
     # --- session state
     def note_user_text(self, text: str) -> None:
@@ -163,6 +172,13 @@ class ToolRunner:
         error = self._validate(name, raw_args, rec)
         if error is None and name in ID_TOOLS:
             error = self._check_game_id(rec["args"]["game_id"], rec)
+        if error is None and name in ID_TOOLS:
+            gid = rec["args"]["game_id"]
+            if gid not in self.turn_games and len(self.turn_games) >= self.turn_cap:
+                error = ("only one game can be discussed per question. Answer about the game already "
+                         "fetched, or ask the user which game they mean.")
+            else:
+                self.turn_games.add(gid)
         if error:
             rec["error"] = error
             rec["result"] = {"error": error}
@@ -264,8 +280,14 @@ class ToolRunner:
         self.known_ids.update(g["game_id"] for g in games)
 
         out = {"games": games, "total_matches": len(hits)}
+        notes = []
         if len(hits) > len(games):
-            out["note"] = f"showing the {len(games)} most recent of {len(hits)}; pass a date or opponent to narrow"
+            notes.append(f"showing the {len(games)} most recent of {len(hits)}; pass a date or opponent to narrow.")
+        if len(hits) > 1 and "date" not in args:
+            notes.append("Several games match and the user gave no date. Ask which one, or answer only "
+                         "about the most recent game. Do not summarize all of them.")
+        if notes:
+            out["note"] = " ".join(notes)
         return out
 
     def _view(self, game_id: str) -> dict:
@@ -362,6 +384,13 @@ if __name__ == "__main__":
     assert "error" in r, "window on a non-form section must be rejected"
     _, rec = runner.execute("get_facts", {"game_id": game_id, "section": "form", "window": "7"})
     assert not rec["valid"], "window outside the enum must be rejected"
+
+    runner.begin_turn("Tell me about the Celtics")
+    runner.known_ids.update({game_id, early_id_probe := "0022400077"})
+    _, r1 = runner.execute("get_facts", {"game_id": game_id, "section": "market"})
+    _, r2 = runner.execute("get_facts", {"game_id": "0022400077", "section": "market"})
+    assert r1["valid"] and not r2["valid"], "second game in one question must be rejected"
+    runner.begin_turn("x")
 
     # Early-season game: the warning must come through get_facts
     early_id = "0022400077"

@@ -10,8 +10,8 @@
       {
         "name": "find_games",
         "args": {
-          "team": "Sacramento Kings",
-          "date": "1999-01-01"
+          "date": "1999-01-01",
+          "team": "Sacramento Kings"
         },
         "valid": true,
         "error": null,
@@ -20,11 +20,11 @@
       }
     ],
     "hit_limit": false,
-    "first_answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12, and not every season is fully covered.",
+    "first_answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12 and does not include every season.",
     "retry_answer": "",
-    "answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12, and not every season is fully covered.",
-    "latency": 4.270170100033283,
-    "history_chars": 687,
+    "answer": "I found no game in the data for Sacramento Kings on 1999-01-01. The data covers games from 2016-10-27 to 2026-04-12 and does not include every season.",
+    "latency": 4.286989199928939,
+    "history_chars": 682,
     "problems": []
   }
 ]

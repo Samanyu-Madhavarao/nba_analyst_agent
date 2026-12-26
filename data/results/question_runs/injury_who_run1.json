@@ -11,7 +11,7 @@
     "first_answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
     "retry_answer": "",
     "answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
-    "latency": 1.6465526000829414,
+    "latency": 1.669121399987489,
     "history_chars": 326,
     "problems": []
   }

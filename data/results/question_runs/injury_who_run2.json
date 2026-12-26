@@ -8,11 +8,11 @@
     "findings": [],
     "calls": [],
     "hit_limit": false,
-    "first_answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
+    "first_answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. Let me know if you'd like information about the market or form of the Sacramento Kings for that game.",
     "retry_answer": "",
-    "answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. If you have a specific game ID, I can provide the market and form data for that game.",
-    "latency": 1.5817165999906138,
-    "history_chars": 326,
+    "answer": "I cannot provide injury data for games. I can only report market-implied probability and context data. Let me know if you'd like information about the market or form of the Sacramento Kings for that game.",
+    "latency": 1.6394559999462217,
+    "history_chars": 342,
     "problems": []
   }
 ]

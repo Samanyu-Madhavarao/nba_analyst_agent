@@ -9,4 +9,5 @@ vscode/
 /data/*
 !/data/results/
 data/results/llm_tests/
+data/results/question_runs/
 models/*.joblib
